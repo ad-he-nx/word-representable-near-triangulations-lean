@@ -1,0 +1,146 @@
+version: v0.4
+project:
+  name: A characterisation of word-representable near-triangulations containing K₄
+  description: >-
+    A finite near-triangulation is word-representable exactly when it has no induced
+    odd wheel with rim length at least five and admits a diagonal system. Such a system
+    chooses a perfect matching in each four-clique. If a vertex outside the clique is
+    adjacent to both ends of a chosen edge, it must also be adjacent to at least one
+    of the other two vertices. The matchings of two four-cliques sharing a triangle
+    must share an edge.
+  authors:
+    - Adam Henriksson
+  responsible_maintainers:
+    - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C62
+    - 05C10
+    - 05C75
+sources:
+  - title: A characterisation of word-representable near-triangulations containing K₄
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24174808
+    location: https://zenodo.org/records/24174808
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: Revised preprint, 12 November 2026. The source archive is near-triangulations-lean_v2.zip.
+  - title: A characterisation of word-representable near-triangulations containing K₄
+    authors:
+      - Adam Henriksson
+    id: doi:10.5281/zenodo.24095957
+    location: https://zenodo.org/records/24095957
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: First preprint, 10 November 2026. The record is titled “nt v1”.
+  - title: Semi-transitive orientations and word-representable graphs
+    authors:
+      - M. M. Halldórsson
+      - S. Kitaev
+      - A. Pyatkin
+    id: doi:10.1016/j.dam.2015.07.033
+    location: https://doi.org/10.1016/j.dam.2015.07.033
+    type: paper
+    relationship: background
+    note: Orientation characterization, Theorem 1.1 of the preprint.
+  - title: Colourability and word-representability of near-triangulations
+    authors:
+      - M. E. Glen
+    id: doi:10.1515/puma-2015-0032
+    location: https://doi.org/10.1515/puma-2015-0032
+    type: paper
+    relationship: background
+    note: The K₄-free case.
+  - title: Characterization of word-representable near-triangulations
+    authors:
+      - S. Roy
+      - R. Hariharasubramanian
+    location: https://arxiv.org/abs/2605.25733v1
+    type: paper
+    relationship: background
+    note: Forbidden induced subgraph characterization.
+related_formalizations:
+  - id: https://zenodo.org/records/24174808
+    relationship: adapts
+    note: >-
+      The source archive near-triangulations-lean_v2.zip uses Lean 4.32.2. This development
+      uses Lean 4.35.0. The dependency on the Jordan–Schönflies development is supplied
+      as local sources so that the topology arguments and the graph modules can use
+      the same toolchain.
+  - id: https://github.com/alonamaloh/schoenflies-lean/tree/05a43d29cde026618777db3d4e4316204ccca237
+    relationship: adapts
+    note: >-
+      Álvaro Begué, Jordan–Schönflies theorem in Lean. The proof uses the Jordan curve
+      and Jordan–Schönflies theorems. The imported Schoenflies sources are adapted from
+      the pinned Apache-2.0 revision. The port updates the module headers, visibility
+      and Mathlib interfaces.
+status:
+  scope: >-
+    Theorem 1.5, its necessity direction and the orientation equivalence of Theorem
+    1.1. The complexity bound for recognition and the separate enumeration of small
+    drawings are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      models:
+        - Claude Fable 5.2
+      framework: Anthropic
+      tool_setup: >-
+        AI assistance credited in the preprint. The archived Lean sources provide the
+        starting point for the proof library.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+    - method: agent
+      models:
+        - GPT-6
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean and Mathlib port, standalone statements, comparison targets, local checks
+        and submission documentation.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    Theorem 1.5, its necessity direction and the orientation equivalence of Theorem
+    1.1. The complexity bound for recognition and the separate enumeration of small
+    drawings are outside this comparison. The dependency on the Jordan–Schönflies development
+    is supplied as local sources so that the topology arguments and the graph modules
+    can use the same toolchain.
+review:
+  status: self-assessed
+  notes: >-
+    The standalone challenge compiles on Lean 4.35.0. The proof library and Solution
+    compile. The selected declarations depend only on propext, Classical.choice and
+    Quot.sound.
+alignment:
+  namespace: NearTriangulations
+  statements:
+    - source: Theorem 1.5, diagonal-system characterization
+      lean: NearTriangulations.theorem1_5
+      module: Solution
+      status: proved
+    - source: Theorem 1.5, necessity without an explicit finiteness hypothesis
+      lean: NearTriangulations.wordRepresentable_necessity_of_nearTriangulation
+      module: Solution
+      status: proved
+    - source: Theorem 1.1, the semi-transitive orientation criterion
+      lean: NearTriangulations.wordRepresentable_iff_hasSemiTransitiveOrientation
+      module: Solution
+      status: proved

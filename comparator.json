@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NearTriangulations.theorem1_5",
+    "NearTriangulations.wordRepresentable_necessity_of_nearTriangulation",
+    "NearTriangulations.wordRepresentable_iff_hasSemiTransitiveOrientation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
